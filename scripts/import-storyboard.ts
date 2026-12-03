@@ -3,14 +3,14 @@
  * Push a Markdown storyboard (e.g., SENARYO_V2.md) into an OpenFrame project via Personal API Token.
  *
  * Usage:
- *   OPENFRAME_URL=https://studio.ugar.me OPENFRAME_TOKEN=of_pat_... \
+ *   OPENFRAME_URL=https://studio.ugarai.com OPENFRAME_TOKEN=of_pat_... \
  *     bun scripts/import-storyboard.ts <projectId> /path/to/SENARYO_V2.md [9:16|16:9]
  */
 import fs from 'node:fs';
 import { normalizeAspectRatio, parseMarkdownStoryboard } from '@/lib/storyboard';
 
 const [, , projectId, mdPath, aspectArg] = process.argv;
-const baseUrl = (process.env.OPENFRAME_URL ?? 'https://studio.ugar.me').replace(/\/+$/, '');
+const baseUrl = (process.env.OPENFRAME_URL ?? 'https://studio.ugarai.com').replace(/\/+$/, '');
 const token = process.env.OPENFRAME_TOKEN;
 
 if (!projectId || !mdPath) {
