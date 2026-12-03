@@ -57,9 +57,10 @@ COPY --from=build /app/app ./app
 COPY --from=build /app/components ./components
 COPY --from=build /app/types ./types
 COPY --from=prod-deps /app/node_modules ./node_modules
-# next.config.ts and prisma.config.ts are TypeScript, and both are loaded at startup, so
-# the compiler has to be present even though nothing else here needs it.
+# next.config.ts, prisma.config.ts and bootstrap scripts are loaded at startup, so
+# typescript and dotenv must be present in the runner image.
 COPY --from=deps /app/node_modules/typescript ./node_modules/typescript
+COPY --from=deps /app/node_modules/dotenv ./node_modules/dotenv
 COPY --from=build /app/.next ./.next
 COPY --from=build /app/tsconfig.json ./tsconfig.json
 COPY --from=build /app/postcss.config.mjs ./postcss.config.mjs
