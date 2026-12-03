@@ -320,6 +320,7 @@ model Project {
   commentTags CommentTag[]
   invitations Invitation[]
   driveImports DriveImport[]
+  storyboardScenes StoryboardScene[]
   
   @@index([ownerId])
   @@index([slug])
@@ -487,6 +488,8 @@ model Video {
   shareLinks  ShareLink[]
   liveReviews LiveReviewSession[]
   presences   VideoPresence[]
+  storyboardKeyframeScenes StoryboardScene[] @relation("StoryboardKeyframeVideo")
+  storyboardClipScenes     StoryboardScene[] @relation("StoryboardClipVideo")
   
   @@index([projectId])
   @@map("videos")
@@ -1293,4 +1296,54 @@ model RateLimit {
   @@index([key, action])
   @@index([windowStart])
   @@map("rate_limits")
+}
+
+
+// ---- Storyboard Studio ----
+
+enum StoryboardSceneStatus {
+  SCRIPT
+  KEYFRAME_READY
+  KEYFRAME_APPROVED
+  CLIP_READY
+  NEEDS_REVISION
+  APPROVED
+}
+
+model StoryboardScene {
+  id              String                @id @default(cuid())
+  projectId       String
+  project         Project               @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  episodeCode     String                @default("EP01") @db.VarChar(40)
+  episodeTitle    String?               @db.VarChar(140)
+  planCode        String                @db.VarChar(40)
+  sceneOrder      Int                   @default(0)
+  title           String                @db.VarChar(140)
+  durationSec     Int                   @default(8)
+  aspectRatio     String                @default("9:16") @db.VarChar(16)
+
+  location        String?               @db.VarChar(160)
+  cameraLighting  String?               @db.Text
+  actionElara     String?               @db.Text
+  dialogue        String?               @db.Text
+  audioNotes      String?               @db.Text
+  promptNotes     String?               @db.Text
+  characters      String[]              @default([])
+
+  status          StoryboardSceneStatus @default(SCRIPT)
+
+  keyframeVideoId String?
+  keyframeVideo   Video?                @relation("StoryboardKeyframeVideo", fields: [keyframeVideoId], references: [id], onDelete: SetNull)
+  clipVideoId     String?
+  clipVideo       Video?                @relation("StoryboardClipVideo", fields: [clipVideoId], references: [id], onDelete: SetNull)
+
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
+
+  @@unique([projectId, episodeCode, planCode])
+  @@index([projectId, episodeCode, sceneOrder])
+  @@index([keyframeVideoId])
+  @@index([clipVideoId])
+  @@map("storyboard_scenes")
 }

@@ -15,6 +15,7 @@ const mocks = vi.hoisted(() => ({
     workspace: { findUnique: vi.fn() },
     workspaceMember: { findUnique: vi.fn() },
     video: { findMany: vi.fn(), count: vi.fn() },
+    storyboardScene: { count: vi.fn() },
   },
 }));
 
@@ -72,6 +73,7 @@ beforeEach(() => {
   mocks.db.workspaceMember.findUnique.mockResolvedValue(null);
   mocks.db.video.findMany.mockResolvedValue([]);
   mocks.db.video.count.mockResolvedValue(0);
+  mocks.db.storyboardScene.count.mockResolvedValue(0);
 });
 
 afterEach(() => vi.useRealTimers());

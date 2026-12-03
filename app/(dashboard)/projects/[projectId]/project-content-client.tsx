@@ -29,6 +29,7 @@ import {
   Loader2,
   Trash2,
   ChevronDown,
+  Clapperboard,
   FolderInput,
 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -114,6 +115,7 @@ interface ProjectContentClientProps {
   directUploadsEnabled: boolean;
   imageUploadsEnabled?: boolean;
   directUploadProvider: DirectUploadProvider;
+  storyboardCount?: number;
 }
 
 export function ProjectContentClient({
@@ -135,6 +137,7 @@ export function ProjectContentClient({
   directUploadsEnabled,
   imageUploadsEnabled = false,
   directUploadProvider,
+  storyboardCount = 0,
 }: ProjectContentClientProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -561,6 +564,19 @@ export function ProjectContentClient({
             )}
           </div>
           <div className="flex flex-wrap items-center gap-2">
+            {canSeeRoot && (
+              <Button variant="outline" size="sm" asChild>
+                <Link href={`/projects/${projectId}/storyboard`}>
+                  <Clapperboard className="h-4 w-4 mr-2" />
+                  Storyboard
+                  {storyboardCount > 0 && (
+                    <Badge variant="secondary" className="ml-1.5 h-4 px-1.5 font-mono text-[10px]">
+                      {storyboardCount}
+                    </Badge>
+                  )}
+                </Link>
+              </Button>
+            )}
             {folderId && canEdit && !all && (
               <ContentAccessControls
                 key={folderId}

@@ -179,7 +179,7 @@ async function ProjectContent({ params, searchParams }: ProjectPageProps) {
   }
 
   // Fetch videos separately utilizing bounds
-  const [paginatedVideos, totalVideos, allVideoIds] = await Promise.all([
+  const [paginatedVideos, totalVideos, allVideoIds, storyboardCount] = await Promise.all([
     db.video.findMany({
       where: videoWhere,
       skip,
@@ -204,6 +204,9 @@ async function ProjectContent({ params, searchParams }: ProjectPageProps) {
       select: { id: true },
       orderBy: [{ position: 'asc' }, { id: 'asc' }],
     }),
+    projectAccess.hasAccess && db.storyboardScene
+      ? db.storyboardScene.count({ where: { projectId } })
+      : Promise.resolve(0),
   ]);
 
   const totalPages = Math.ceil(totalVideos / pageSize);
@@ -296,6 +299,7 @@ async function ProjectContent({ params, searchParams }: ProjectPageProps) {
             directUploadsEnabled={directUploadsEnabled}
             imageUploadsEnabled={imageUploadsEnabled}
             directUploadProvider={directUploadProvider}
+            storyboardCount={storyboardCount}
           />
           {branding ? <PoweredByOpenFrame className="mt-10 border-t pt-4" /> : null}
         </div>
@@ -339,6 +343,7 @@ async function ProjectContent({ params, searchParams }: ProjectPageProps) {
         directUploadsEnabled={directUploadsEnabled}
         imageUploadsEnabled={imageUploadsEnabled}
         directUploadProvider={directUploadProvider}
+        storyboardCount={storyboardCount}
       />
       {branding ? <PoweredByOpenFrame className="mt-10 border-t pt-4" /> : null}
     </div>
