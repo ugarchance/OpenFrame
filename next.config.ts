@@ -44,6 +44,7 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ['lucide-react', 'radix-ui'],
     serverMinification: true,
+    agentUpgrade: 'security',
   },
   poweredByHeader: false,
   compress: true,
